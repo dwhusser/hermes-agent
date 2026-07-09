@@ -16,6 +16,8 @@ This page is for the **Baileys bridge** — quick to set up, personal accounts, 
 If you're running a real business bot and want stability, see the **[WhatsApp Business Cloud API guide](./whatsapp-cloud.md)** instead. It's the official Meta-supported path: no account ban risk, but requires a Meta Business account and a public webhook URL.
 
 The two adapters can also run in parallel against different phone numbers if you have a reason to.
+
+**Operational order:** if a WhatsApp Web session is already linked and working, use that first to verify and send a test. If not, use the Baileys bridge as the personal-account backend. Only fall back to Cloud API when you actually need the official business path.
 :::
 
 :::warning Unofficial API — Ban Risk

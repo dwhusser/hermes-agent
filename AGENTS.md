@@ -210,6 +210,38 @@ backends, providers, notifiers), don't merge them one at a time — design an
 ABC + orchestrator, wrap the existing built-in as the first provider, and turn
 the competing PRs into plugins against that interface.
 
+### Recovery Ladder (when something already works)
+
+Start from the best proven surface you already have, then step backward only
+when evidence says it failed. Do not begin from the historical default unless
+its successor is unavailable.
+
+1. **Use the live, already-linked surface first.** If a browser tab, messaging
+   session, or linked device is already authenticated and working, probe it
+   before relinking or rebuilding anything.
+2. **Verify with the smallest live action possible.** Read current state,
+   send a harmless test, or inspect the active session before changing paths.
+3. **Fallback one rung at a time.** When the preferred surface fails, move to
+   the next already-documented redundancy layer and re-probe. Do not skip
+   directly to a heavy reset.
+4. **Record the failure evidence.** Note what failed, what was verified, and
+   why the fallback was selected so the next session does not rediscover the
+   same dead end.
+5. **Prefer the shallowest repair.** If a linked session can be repaired by
+   re-authenticating or reattaching, do that before swapping transports,
+   reinstalling dependencies, or changing the architecture.
+
+Example WhatsApp order for this repo:
+
+1. **Linked WhatsApp Web session in Playwriter/Chrome** — fastest way to prove
+   the account works and send a test message.
+2. **Hermes Baileys bridge (`hermes whatsapp`)** — the durable personal-account
+   backend when the browser surface is not enough.
+3. **WhatsApp Business Cloud API (`hermes whatsapp-cloud`)** — the official
+   production path when a business identity and webhook are available.
+4. **Re-pair / rebuild only the broken layer** — avoid dropping to a lower
+   rung unless the one above has actually failed.
+
 ## Development Environment
 
 ```bash
